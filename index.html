@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>LYS BEAUTÉ | Conscious Luxury Skincare</title>
+  <!-- premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- font awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- swiper css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <!-- AOS css -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg: #f8f3ee;
+      --bg-soft: #f3ece5;
+      --text: #1e1a17;
+      --muted: #7b6f68;
+      --primary: #c58f7c;
+      --primary-dark: #9f6d5c;
+      --accent: #d8b4a0;
+      --gold: #c6a769;
+      --card: #fffdfb;
+      --border: #e8ddd5;
+      --heading: 'Playfair Display', serif;
+      --body: 'Inter', sans-serif;
+      --modern: 'Manrope', sans-serif;
+      --transition-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    html {
+      scroll-behavior: auto;
+      background: var(--bg);
+    }
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif {
+      font-family: var(--heading);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .modern {
+      font-family: var(--modern);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 3rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 4rem;
+      }
+    }
+
+    /* navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1rem 0;
+      background: rgba(248, 243, 238, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(232, 221, 213, 0.6);
+      transition: background 0.3s ease;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .nav-inner {
+        padding: 0 3rem;
+      }
+    }
+    .logo {
+      font-family: var(--heading);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: none;
+      gap: 2.8rem;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text);
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-icons {
+      display: flex;
+      gap: 1.4rem;
+      align-items: center;
+    }
+    .nav-icons button {
+      font-size: 1.2rem;
+      color: var(--text);
+      transition: color 0.2s;
+      background: transparent;
+      border: none;
+      position: relative;
+    }
+    .nav-icons button:hover {
+      color: var(--primary);
+    }
+    #cartCount {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .mobile-menu-btn {
+      display: block;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--text);
+    }
+    @media (min-width: 1024px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    /* mobile menu panel */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 85%;
+      max-width: 420px;
+      height: 100vh;
+      background: var(--card);
+      z-index: 200;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.25,0.1,0.25,1);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -15px 0 40px rgba(0,0,0,0.04);
+    }
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    .mobile-menu a {
+      font-size: 1.6rem;
+      margin: 1.4rem 0;
+      font-weight: 500;
+      font-family: var(--heading);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: all 0.35s ease;
+      background: var(--primary);
+      color: white;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: var(--text);
+      color: white;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* hero cinematic */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      background: var(--bg-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content p {
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      max-width: 420px;
+      font-size: 1.1rem;
+    }
+    .hero-image img {
+      border-radius: 2px;
+      width: 100%;
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      box-shadow: 20px 20px 0px rgba(197, 143, 124, 0.15);
+    }
+
+    /* section titles editorial */
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+
+    /* product card premium */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .product-card {
+      background: var(--card);
+      transition: transform 0.4s, box-shadow 0.4s;
+      border: 1px solid var(--border);
+      position: relative;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.04);
+    }
+    .product-img {
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      width: 100%;
+      background: #f0ebe4;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+    .product-info {
+      padding: 1.2rem 1.2rem 1.5rem;
+    }
+    .product-category {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .product-name {
+      font-family: var(--heading);
+      font-size: 1.4rem;
+      margin: 0.3rem 0;
+    }
+    .price {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+    }
+    .wishlist-btn {
+      color: var(--muted);
+      transition: 0.2s;
+      font-size: 1.2rem;
+    }
+    .wishlist-btn.active {
+      color: #b55a5a;
+    }
+
+    /* category showcase */
+    .category-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    @media(min-width:768px) {
+      .category-showcase {
+        grid-template-columns: repeat(4,1fr);
+      }
+    }
+    .category-item {
+      aspect-ratio: 1/1.2;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      color: white;
+      font-weight: 600;
+      font-family: var(--heading);
+      font-size: 1.4rem;
+      position: relative;
+      cursor: pointer;
+    }
+    .category-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 60%);
+    }
+    .category-item span {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ingredients */
+    .ingredient-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .ingredient-item {
+      text-align: center;
+      font-family: var(--heading);
+      font-size: 1.2rem;
+      padding: 2rem;
+      background: var(--card);
+      min-width: 160px;
+      border: 1px solid var(--border);
+    }
+    .ingredient-item i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    /* testimonials */
+    .testimonial-card {
+      background: var(--card);
+      padding: 2.5rem;
+      text-align: center;
+      font-style: italic;
+      border: 1px solid var(--border);
+    }
+
+    /* before/after */
+    .ba-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .ba-image {
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    /* instagram gallery */
+    .ig-gallery {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+    .ig-gallery img {
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .ig-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      cursor: pointer;
+    }
+    .faq-question {
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      margin-top: 1rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    /* cart sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: var(--card);
+      z-index: 250;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -5px 0 40px rgba(0,0,0,0.06);
+    }
+    .cart-sidebar.active {
+      transform: translateX(0);
+    }
+
+    /* PRODUCT DETAIL MODAL */
+    .product-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 1rem;
+    }
+    .product-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: var(--card);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+    }
+    @media(min-width:768px) {
+      .modal-content {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.8rem;
+      z-index: 10;
+      background: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 3/4;
+    }
+    .modal-details {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .modal-details .product-category {
+      margin-bottom: 0.5rem;
+    }
+    .modal-details h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .modal-details .price {
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary-dark);
+    }
+    .modal-details .description {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .modal-details .ingredients-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .modal-details .badge {
+      background: var(--bg-soft);
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .modal-details .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .quantity-selector button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .quantity-selector button:hover {
+      background: var(--bg-soft);
+    }
+    .quantity-selector span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    footer {
+      background: #f3ece5;
+      padding: 4rem 0 2rem;
+      margin-top: 5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media(min-width:768px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .hero-content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">LYS</a>
+      <nav class="nav-links">
+        <a href="#">Shop</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Ingredients</a>
+        <a href="#">Our Story</a>
+      </nav>
+      <div class="nav-icons">
+        <button id="searchToggle"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button id="wishlistToggle"><i class="fa-regular fa-heart"></i></button>
+        <button id="cartToggle"><i class="fa-solid fa-bag-shopping"></i><span id="cartCount">0</span></button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button id="closeMobile" style="align-self: flex-end; font-size:1.8rem;">&times;</button>
+    <a href="#">Shop All</a>
+    <a href="#">Serums</a>
+    <a href="#">Moisturizers</a>
+    <a href="#">Cleansers</a>
+    <a href="#">Masks</a>
+  </div>
+
+  <!-- cart sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 class="serif">Your Bag</h3>
+      <button id="closeCart" style="font-size:1.8rem;">&times;</button>
+    </div>
+    <div id="cartItems" style="flex:1; margin:1.5rem 0; overflow-y:auto;">Your bag is empty.</div>
+    <button class="btn" id="checkoutBtn" style="width:100%;">Checkout · ₹0</button>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="product-modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <div class="modal-image">
+        <img id="modalImg" src="" alt="product detail">
+      </div>
+      <div class="modal-details">
+        <span class="product-category" id="modalCategory"></span>
+        <h2 class="serif" id="modalName"></h2>
+        <div class="price" id="modalPrice"></div>
+        <p class="description" id="modalDesc"></p>
+        <div class="ingredients-badge" id="modalBadges"></div>
+        <div class="quantity-selector">
+          <button id="qtyMinus">−</button>
+          <span id="qtyValue">1</span>
+          <button id="qtyPlus">+</button>
+        </div>
+        <button class="btn" id="modalAddToCart" style="width:100%;">Add to Bag · ₹<span id="modalAddPrice"></span></button>
+        <button class="btn btn-outline" id="modalWishlist" style="width:100%; margin-top:0.8rem;">
+          <i class="fa-regular fa-heart"></i> Add to Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content" data-aos="fade-up">
+          <h1>Radiance <br>in every drop</h1>
+          <p>Consciously formulated skincare that honors your skin's natural rhythm. Science-backed botanicals for a luminous glow.</p>
+          <a href="#" class="btn">Discover the ritual</a>
+        </div>
+        <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=800&q=80" alt="luxury serum bottle" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- featured products -->
+    <section class="container" style="margin:6rem auto;" data-aos="fade-up">
+      <h2 class="section-title">Editor's Picks</h2>
+      <p class="section-sub">Curated for your daily ritual</p>
+      <div class="product-grid" id="featuredProducts"></div>
+    </section>
+
+    <!-- best sellers swiper -->
+    <section style="margin:6rem 0;" data-aos="fade-up">
+      <div class="container">
+        <h2 class="section-title">Best Sellers</h2>
+        <p class="section-sub">Loved by our community</p>
+      </div>
+      <div class="swiper bestSwiper container">
+        <div class="swiper-wrapper" id="bestSellersSlider"></div>
+        <div class="swiper-pagination" style="position:relative; margin-top:2rem;"></div>
+      </div>
+    </section>
+
+    <!-- category showcase -->
+    <section class="container" style="margin:5rem auto;" data-aos="fade-up">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="category-showcase">
+        <div class="category-item" style="background-image:url('https://images.unsplash.com/photo-1570194065650-d99fb4ee8e39?w=600&q=80');"><span>Serums</span></div>
+        <div class="category-item" style="background-image:url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80');"><span>Creams</span></div>
+        <div class="category-item" style="background-image:url('https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&q=80');"><span>Toners</span></div>
+        <div class="category-item" style="background-image:url('https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&q=80');"><span>Masks</span></div>
+      </div>
+    </section>
+
+    <!-- ingredients -->
+    <section class="container" style="margin:5rem auto;" data-aos="fade-up">
+      <h2 class="section-title">Potent Botanicals</h2>
+      <div class="ingredient-list">
+        <div class="ingredient-item"><i class="fa-solid fa-droplet"></i><br>Squalane</div>
+        <div class="ingredient-item"><i class="fa-solid fa-leaf"></i><br>Niacinamide</div>
+        <div class="ingredient-item"><i class="fa-solid fa-seedling"></i><br>Peptides</div>
+        <div class="ingredient-item"><i class="fa-solid fa-wheat-awn"></i><br>Ceramides</div>
+      </div>
+    </section>
+
+    <!-- before/after -->
+    <section class="container" style="margin:5rem auto;" data-aos="fade-up">
+      <h2 class="section-title">Real Results</h2>
+      <div class="ba-container">
+        <div><p style="text-align:center; color:var(--muted);">Before</p><img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=600&q=80" class="ba-image" alt="before skincare" loading="lazy"></div>
+        <div><p style="text-align:center; color:var(--muted);">After 4 weeks</p><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80" class="ba-image" alt="after glowing skin" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- testimonials -->
+    <section class="container" style="margin:5rem auto;">
+      <h2 class="section-title">Love Letters</h2>
+      <div class="swiper testSwiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="testimonial-card">"My skin has never felt this plump and radiant. The Glow Serum is pure magic."<br><strong>— Elena R.</strong></div></div>
+          <div class="swiper-slide"><div class="testimonial-card">"Finally, luxury skincare that actually delivers results. Obsessed."<br><strong>— Amara K.</strong></div></div>
+          <div class="swiper-slide"><div class="testimonial-card">"The Cloud Cream transformed my dry skin in a week. Holy grail status."<br><strong>— Sophie L.</strong></div></div>
+        </div>
+        <div class="swiper-pagination" style="position:relative; margin-top:1.5rem;"></div>
+      </div>
+    </section>
+
+    <!-- instagram gallery -->
+    <section class="container" style="margin:5rem auto;" data-aos="fade-up">
+      <h2 class="section-title">@lys.beaute</h2>
+      <div class="ig-gallery">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80" alt="instagram skincare" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&q=80" alt="instagram beauty" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&q=80" alt="instagram cream" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1570194065650-d99fb4ee8e39?w=400&q=80" alt="instagram serum" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80" alt="instagram toner" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&q=80" alt="instagram skincare ritual" loading="lazy">
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container" style="margin:5rem auto;">
+      <h2 class="section-title">Frequently Asked</h2>
+      <div class="faq-item">
+        <div class="faq-question">Are your products vegan and cruelty-free? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer">Absolutely. All LYS formulas are 100% vegan, cruelty-free, and Leaping Bunny certified.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What skin types are your products suitable for? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer">Our range is dermatologist-tested for all skin types, including sensitive and acne-prone skin.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How soon will I see results? <i class="fa-solid fa-plus"></i></div>
+        <div class="faq-answer">Many notice instant hydration and glow. Clinical improvements typically appear within 2-4 weeks of consistent use.</div>
+      </div>
+    </section>
+
+    <!-- newsletter -->
+    <section class="container" style="text-align:center; margin:6rem auto;" data-aos="fade-up">
+      <h2 class="section-title">Join the Ritual</h2>
+      <p style="color:var(--muted); margin-bottom:2rem;">Receive 10% off your first order + exclusive access to new launches.</p>
+      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+        <input type="email" placeholder="your@email.com" style="padding:0.9rem; width:280px; border:1px solid var(--border); background:var(--card); font-family:inherit;">
+        <button class="btn">Subscribe</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3 class="serif" style="font-size:1.8rem;">LYS</h3>
+        <p style="color:var(--muted); margin-top:0.5rem;">Conscious luxury skincare.</p>
+      </div>
+      <div><strong>Shop</strong><br><br><a href="#">All</a><br><a href="#">Serums</a><br><a href="#">Moisturizers</a></div>
+      <div><strong>About</strong><br><br><a href="#">Our Story</a><br><a href="#">Ingredients</a><br><a href="#">Sustainability</a></div>
+      <div><strong>Connect</strong><br><br><i class="fa-brands fa-instagram"></i> <i class="fa-brands fa-tiktok"></i> <i class="fa-brands fa-pinterest"></i></div>
+    </div>
+    <div class="container" style="margin-top:2rem; color:var(--muted);">© 2026 LYS BEAUTÉ. All rights reserved.</div>
+  </footer>
+
+  <!-- scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script>
+    // Lenis smooth scroll (does not hijack mouse)
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+
+    AOS.init({ duration: 800, once: true });
+
+    // Products with INR pricing and rich details
+    const products = [
+      {
+        id: 1,
+        name: 'Glow Serum',
+        price: 3450,
+        category: 'serum',
+        img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80',
+        desc: 'A lightweight, fast-absorbing serum infused with Vitamin C and Ferulic Acid to brighten skin and fade dark spots. Suitable for all skin types.',
+        badges: ['Vitamin C', 'Ferulic Acid', 'Hyaluronic Acid', 'Vegan']
+      },
+      {
+        id: 2,
+        name: 'Cloud Cream',
+        price: 3850,
+        category: 'moisturizer',
+        img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80',
+        desc: 'A whipped, cloud-like moisturizer that delivers deep hydration without heaviness. Formulated with Squalane and Ceramides for a plump, dewy finish.',
+        badges: ['Squalane', 'Ceramides', 'Peptides', 'Fragrance-Free']
+      },
+      {
+        id: 3,
+        name: 'Balancing Toner',
+        price: 2750,
+        category: 'toner',
+        img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&q=80',
+        desc: 'An alcohol-free toner that gently exfoliates and refines pores. Witch Hazel and Niacinamide work together to balance oil and soothe redness.',
+        badges: ['Niacinamide', 'Witch Hazel', 'Alcohol-Free', 'Soothing']
+      },
+      {
+        id: 4,
+        name: 'Overnight Mask',
+        price: 4450,
+        category: 'mask',
+        img: 'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&q=80',
+        desc: 'An intensive overnight treatment that works while you sleep. Bakuchiol and Peptides boost cell turnover for smoother, brighter skin by morning.',
+        badges: ['Bakuchiol', 'Peptides', 'Retinol-Alternative', 'Night Treatment']
+      },
+    ];
+
+    let cart = [];
+    let wishlist = [];
+    let currentModalProduct = null;
+    let modalQty = 1;
+
+    function formatINR(price) {
+      return '₹' + price.toLocaleString('en-IN');
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('featuredProducts');
+      if (container) container.innerHTML = products.map(p => `
+        <div class="product-card" onclick="openProductModal(${p.id})">
+          <img src="${p.img}" alt="${p.name}" class="product-img" loading="lazy">
+          <div class="product-info">
+            <span class="product-category">${p.category}</span>
+            <h3 class="product-name">${p.name}</h3>
+            <p class="price">${formatINR(p.price)}</p>
+            <div class="actions">
+              <button class="btn" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Bag</button>
+              <button class="wishlist-btn ${wishlist.includes(p.id)?'active':''}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">
+                <i class="fa-heart ${wishlist.includes(p.id)?'fa-solid':'fa-regular'}"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const sliderDiv = document.getElementById('bestSellersSlider');
+      if (sliderDiv) sliderDiv.innerHTML = products.map(p => `
+        <div class="swiper-slide">
+          <div class="product-card" style="margin:0 10px;" onclick="openProductModal(${p.id})">
+            <img src="${p.img}" alt="${p.name}" class="product-img" loading="lazy">
+            <div class="product-info">
+              <span class="product-category">${p.category}</span>
+              <h3 class="product-name">${p.name}</h3>
+              <p class="price">${formatINR(p.price)}</p>
+              <div class="actions">
+                <button class="btn" onclick="event.stopPropagation(); addToCart(${p.id})">Add to Bag</button>
+                <button class="wishlist-btn ${wishlist.includes(p.id)?'active':''}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">
+                  <i class="fa-heart ${wishlist.includes(p.id)?'fa-solid':'fa-regular'}"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      if (window.bestSwiper) window.bestSwiper.update();
+    }
+
+    // PRODUCT MODAL FUNCTIONS
+    function openProductModal(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      currentModalProduct = product;
+      modalQty = 1;
+      document.getElementById('modalImg').src = product.img;
+      document.getElementById('modalCategory').innerText = product.category;
+      document.getElementById('modalName').innerText = product.name;
+      document.getElementById('modalPrice').innerText = formatINR(product.price);
+      document.getElementById('modalDesc').innerText = product.desc;
+      document.getElementById('modalBadges').innerHTML = product.badges.map(b => `<span class="badge">${b}</span>`).join('');
+      document.getElementById('qtyValue').innerText = modalQty;
+      document.getElementById('modalAddPrice').innerText = formatINR(product.price * modalQty);
+      document.getElementById('productModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+      // update wishlist button in modal
+      updateModalWishlistBtn();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('active');
+      document.body.style.overflow = '';
+      currentModalProduct = null;
+    }
+
+    function updateModalWishlistBtn() {
+      const btn = document.getElementById('modalWishlist');
+      if (!currentModalProduct) return;
+      if (wishlist.includes(currentModalProduct.id)) {
+        btn.innerHTML = '<i class="fa-solid fa-heart"></i> Remove from Wishlist';
+        btn.classList.add('active-wishlist');
+      } else {
+        btn.innerHTML = '<i class="fa-regular fa-heart"></i> Add to Wishlist';
+        btn.classList.remove('active-wishlist');
+      }
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeProductModal);
+    document.getElementById('productModal').addEventListener('click', function(e) {
+      if (e.target === this) closeProductModal();
+    });
+
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (modalQty > 1) modalQty--;
+      document.getElementById('qtyValue').innerText = modalQty;
+      if (currentModalProduct) {
+        document.getElementById('modalAddPrice').innerText = formatINR(currentModalProduct.price * modalQty);
+      }
+    });
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      modalQty++;
+      document.getElementById('qtyValue').innerText = modalQty;
+      if (currentModalProduct) {
+        document.getElementById('modalAddPrice').innerText = formatINR(currentModalProduct.price * modalQty);
+      }
+    });
+
+    document.getElementById('modalAddToCart').addEventListener('click', () => {
+      if (!currentModalProduct) return;
+      for (let i = 0; i < modalQty; i++) {
+        cart.push(currentModalProduct);
+      }
+      updateCartUI();
+      closeProductModal();
+      Toastify({
+        text: `${currentModalProduct.name} × ${modalQty} added to bag`,
+        duration: 2000,
+        style: { background: "#c58f7c", borderRadius: "2px" }
+      }).showToast();
+    });
+
+    document.getElementById('modalWishlist').addEventListener('click', () => {
+      if (!currentModalProduct) return;
+      toggleWishlist(currentModalProduct.id);
+      updateModalWishlistBtn();
+    });
+
+    // CORE FUNCTIONS
+    window.addToCart = (id) => {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCartUI();
+      Toastify({
+        text: `${product.name} added to bag`,
+        duration: 2000,
+        style: { background: "#c58f7c", borderRadius: "2px" }
+      }).showToast();
+    };
+
+    window.toggleWishlist = (id) => {
+      if (wishlist.includes(id)) wishlist = wishlist.filter(i => i !== id);
+      else wishlist.push(id);
+      renderProducts();
+    };
+
+    function updateCartUI() {
+      document.getElementById('cartCount').innerText = cart.length;
+      const itemsDiv = document.getElementById('cartItems');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      if (cart.length === 0) {
+        itemsDiv.innerHTML = '<p style="color:var(--muted);">Your bag is empty.</p>';
+      } else {
+        itemsDiv.innerHTML = cart.map((item, i) => `
+          <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+            <span>${item.name}</span>
+            <span>${formatINR(item.price)} <button onclick="removeCart(${i})" style="color:var(--muted);">✕</button></span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('checkoutBtn').innerText = `Checkout · ${formatINR(total)}`;
+    }
+
+    window.removeCart = (i) => { cart.splice(i, 1); updateCartUI(); };
+
+    // mobile menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('active');
+      document.getElementById('overlay').classList.add('active');
+    });
+    document.getElementById('closeMobile').addEventListener('click', closeMobileMenu);
+    document.getElementById('overlay').addEventListener('click', closeMobileMenu);
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('active');
+      document.getElementById('overlay').classList.remove('active');
+    }
+
+    // cart toggle
+    document.getElementById('cartToggle').addEventListener('click', () => {
+      document.getElementById('cartSidebar').classList.toggle('active');
+    });
+    document.getElementById('closeCart').addEventListener('click', () => {
+      document.getElementById('cartSidebar').classList.remove('active');
+    });
+
+    // Swipers
+    window.bestSwiper = new Swiper('.bestSwiper', {
+      slidesPerView: 1.2,
+      spaceBetween: 15,
+      pagination: { el: '.bestSwiper .swiper-pagination', clickable: true },
+      breakpoints: { 768: { slidesPerView: 2.5, spaceBetween: 25 }, 1024: { slidesPerView: 3.2 } }
+    });
+    new Swiper('.testSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      pagination: { el: '.testSwiper .swiper-pagination', clickable: true },
+      autoplay: { delay: 4000 }
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.querySelector('.faq-answer');
+        const icon = item.querySelector('i');
+        if (answer.style.display === 'block') {
+          answer.style.display = 'none';
+          icon.className = 'fa-solid fa-plus';
+        } else {
+          answer.style.display = 'block';
+          icon.className = 'fa-solid fa-minus';
+        }
+      });
+    });
+
+    // initial render
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
